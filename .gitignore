@@ -1,0 +1,14 @@
+node_modules/
+data/*.sqlite*
+data/evidence.json
+.env
+.env.local
+
+data/owner.key
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+.env*
+!.env.example
+*.log

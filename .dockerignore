@@ -1,0 +1,11 @@
+**
+!package*.json
+!*.mjs
+!tsconfig.json
+!src/
+!src/**
+!pages/
+!pages/**
+!data/
+data/**
+!data/shree_ganesh_polymers_tally.xml
