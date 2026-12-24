@@ -4,7 +4,9 @@
 
 ## 1 · Credit note | 29 November 2026
 
-**Proposed decision — yes with conditions, hold disbursement.** The ₹45 lakh moulding machine looks affordable on annual earnings. Collection timing could still leave the Chakan business short of cash. The proposed Sunrise condition already fails on the latest books.
+**Proposed decision — yes with conditions, hold disbursement.** Annual earnings appear sufficient for the requested ₹45 lakh loan. Collection timing could still leave the Chakan business short of cash. The proposed Sunrise condition already fails on the latest books.
+
+**Funding proposal.** Assume the bank finances 80% of the price. ₹45 lakh ÷ 0.80 = ₹56.25 lakh estimated machine cost. Mr. Kulkarni would bring ₹11.25 lakh (20%) in fresh funds. This limits bank exposure to four-fifths of cost and preserves working capital if funded externally by the owner. Verify the quotation and evidence of unborrowed funds before release. Reassess if either differs.
 
 **Sales and collections.** Sales excluding GST were ₹655.78 lakh from December 2025 through 29 November 2026. May sales of ₹53.28 lakh fell to ₹46.77 lakh in June and ₹47.51 lakh in July. Units fell from 246,199 to 201,937 and 207,873. August recovered to ₹54.14 lakh. Ask for the order book and production records to explain the dip. Three customers account for 47.92% of net sales.
 
@@ -18,7 +20,7 @@ Customer balances including GST total ₹105.77 lakh against ₹35.12 lakh payab
 | Remove each historical Sunrise receipt once | −₹9.89 lakh | 6 |
 | Sales fall 15%, receipts fall 15% in the same months | −₹69.81 lakh | 10 |
 
-All costs, supplier payments, GST and existing debt payments stay unchanged. Loan proceeds offset the machine purchase with no new machine income assumed. Negative movement means cash fell during a month. The closing ₹66.91 lakh balance masks a reconstructed low of −₹14.03 lakh on 20 January. Opening customer and supplier balances are zero. Reconcile with 12 months of bank statements and any overdraft facility.
+All costs, supplier payments, GST and existing debt payments stay unchanged. Loan plus fresh equity cover the purchase at inception. No machine income is assumed. Negative movement means cash fell during a month. The closing ₹66.91 lakh balance masks a reconstructed low of −₹14.03 lakh on 20 January. Opening customer and supplier balances are zero. Reconcile with 12 months of bank statements and any overdraft facility.
 
 **Before release**, verify GST and income-tax returns, the machine quotation and debt schedule. Get a written Sunrise plan and proof of collection. Require no unpaid Sunrise bill older than 60 days at release. Decline if verified cash and committed facilities cannot cover scheduled payments, or if material bank discrepancies remain unexplained. Missing permission leaves repayment unassessed.
 
@@ -44,6 +46,8 @@ flowchart TD
   T --> C["Check sharing version again"]
   C --> U["React answer, evidence or refusal"]
 ```
+
+**Owner identity.** The organiser confirmed that “Capital - Rajesh Mehta” identifies Mr. Kulkarni. The source label stays intact. The audit maps it to one owner. Opening capital is not evidence of fresh cash.
 
 **Storage.** Node.js 24 uses built-in SQLite for one portable case. Ledgers, vouchers, voucher lines, stock lines and bill allocations retain references for joins. Match bills by party and reference so payments against newer invoices leave older exceptions intact. A versioned workflow stores permissions, one request, reply and condition. TypeScript uses integer paise, signed postings and dated checkpoints. SQL joins suit exact amounts and dates. Semantic search could return a similar invoice for the wrong period.
 

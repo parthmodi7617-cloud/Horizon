@@ -48,7 +48,8 @@ export function ask(v: View, q: string, selected?: Intent) {
     /sunrise|सनराइज/i.test(q) &&
     /ashoka|अशोका/i.test(q) &&
     /first|before|why|compare|पहले|तुलना/i.test(q);
-  const intent = compare ? "priority" : (selected ?? offline(q));
+  const purchase = /owner.?s? contribution|down payment|machine (price|cost)|cost of the machine|मालिक का योगदान|मशीन की कीमत/i.test(q);
+  const intent = purchase ? "capacity" : compare ? "priority" : (selected ?? offline(q));
   const msg = (
     en: string,
     hindi: string,
@@ -95,6 +96,14 @@ export function ask(v: View, q: string, selected?: Intent) {
       `Call Sunrise first. Of ${lakh(u.total.value)} lakh unpaid, ${count} bills worth ${lakh(u.old.value)} lakh are over 60 days old. Ashoka owes ${lakh(a.total.value)} lakh, but its oldest open bill is only ${days} days old. We prioritise money unpaid beyond 60 days.`,
       `पहले Sunrise को फोन करें। कुल ${lakh(u.total.value)} लाख में से ${count} बिल 60 दिन से पुराने हैं। इनमें ${lakh(u.old.value)} लाख बाकी हैं। Ashoka का बकाया ${lakh(a.total.value)} लाख है, पर सबसे पुराना बकाया बिल सिर्फ ${days} दिन का है। इसलिए पहले पुराने बिलों की वसूली करें।`,
       [...u.open, ...a.open].map((b) => b.ref),
+    );
+  }
+  if (purchase) {
+    if (!f) return deny();
+    const {price, loan, contribution, ownerPercent} = f.funding;
+    return msg(
+      `Assumed machine price: ${lakh(price)} lakh. Requested loan: ${lakh(loan)} lakh. Proposed fresh owner funds: ${lakh(contribution)} lakh (${ownerPercent}%). Verify the quotation and source of funds. EMI applies only to the loan.`,
+      `मशीन की अनुमानित कीमत ${lakh(price)} लाख है। ऋण ${lakh(loan)} लाख है। मालिक का प्रस्तावित योगदान ${lakh(contribution)} लाख (${ownerPercent}%) है। कोटेशन और धन का स्रोत जाँचें। किस्त केवल ऋण पर है।`
     );
   }
   const c = e?.calls[0];

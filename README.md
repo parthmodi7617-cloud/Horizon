@@ -2,6 +2,24 @@
 
 A local Next.js demo for Shree Ganesh Polymers. One application serves a responsive React frontend and a TypeScript API backed by SQLite. Use Node.js 24 with npm. No AI key required.
 
+![Owner dashboard showing Sunrise invoices and the proposed loan](docs/Desktop.png)
+
+## What to try
+
+- **Owner** • Open one of the coral invoice tickets. Check its date and matched receipts. Select June on the sales line to see the dip.
+- **Loan** • Compare the three annual cash changes side by side. Change the term, then restore 12% and 60 months for the demo.
+- **Share** • Watch the request, reply, condition and decision steps. Open Preview to see the lender access checklist before confirming.
+- **Lender** • After acceptance, replay the historical checkpoints. The decision card remains dated 29 November while the replay changes dates. Click October to inspect the first two flagged bills.
+- **Privacy** • Restrict Sunrise last. The lender loses the total, the cash scenarios and the condition history.
+
+[Phone](docs/Owner.png) · [Hindi](docs/Hindi.png) · [Loan](docs/Loan.png) · [Lender](docs/Lender.png) · [Restricted lender](docs/Privacy.png)
+
+## Clarifications · 24 December 2026
+
+The requested loan is ₹45 lakh. The assumed machine price is ₹56.25 lakh with a proposed 20% fresh owner contribution of ₹11.25 lakh. Open Loan or ask “Owner contribution?” in the full view. Only the requested principal is financed. Confirm the supplier quote and owner funding before approval. The monthly scenarios exclude any draw from existing operating cash for this contribution.
+
+The organiser confirmed that the original “Capital - Rajesh Mehta” ledger belongs to Mr. Kulkarni. The audit applies this alias and preserves the original Tally data.
+
 ## Run on Windows
 
 Extract the ZIP, open the extracted folder containing package.json in VS Code and run in PowerShell.

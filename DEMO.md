@@ -4,13 +4,13 @@ Use a fresh extraction, run the README commands and privately open the full OWNE
 
 ## 0:00–0:35 · Speaker 1, owner
 
-“Mr. Kulkarni wants a ₹45 lakh machine. Before he borrows, who should he call for money already owed?”
+“Mr. Kulkarni wants a ₹45 lakh loan. We assume a ₹56.25 lakh machine and ₹11.25 lakh from the owner. Before he borrows, who should he call for money already owed?”
 
 Open Ask → Why call Sunrise before Ashoka? Point to the two amounts. “Ashoka owes more, but its oldest bill is 43 days old. Sunrise has ₹10.27 lakh on four bills older than 60 days.” Open invoice 0186. Close the proof.
 
 ## 0:35–1:00 · Speaker 1, owner
 
-Open Loan. “At an assumed 12% over five years, the new payment is about one lakh a month. Four months already show cash moving out faster than it comes in after that payment.”
+Open Loan. Point to the proposed purchase breakdown. “At an assumed 12% over five years, the new payment is about one lakh a month. Four months already show cash moving out faster than it comes in after that payment.”
 
 Select No Sunrise and Sales −15% separately. “If we remove Sunrise receipts, six months go negative. If receipts fall 15% with costs unchanged, ten do. These are historical scenarios.” Tap a bar.
 

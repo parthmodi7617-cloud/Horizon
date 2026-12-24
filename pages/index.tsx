@@ -16,6 +16,15 @@ function useLabels() {
 import { useEffect, useState, useRef } from "react";
 import Head from "next/head";
 import {
+  PhoneCall,
+  Play,
+  Pause,
+  Sparkles,
+  Languages,
+  CalendarDays,
+  MapPin,
+  MessageSquareText,
+  CircleAlert,
   ArrowUpRight,
   ArrowRight,
   ArrowLeft,
@@ -72,6 +81,200 @@ async function api(action: string, key: string, fields: object = {}) {
   if (!res.ok) throw Error(result.error);
   return result;
 }
+function HorizonMark() {
+  return (
+    <svg viewBox="0 0 44 38" aria-hidden="true" className="hmark">
+      <path fill="#f9a75e" d="M5 20a17 17 0 0 1 34 0Z" />
+      <path
+        fill="#104b42"
+        d="M0 16q13 0 24 5t20 0q-4 7-16 7C18 28 13 20 0 21Z M4 25c13-2 18 10 34 5-10 11-21 3-34-5"
+      />
+    </svg>
+  );
+}
+function Mill() {
+  return (
+    <svg className="mill" viewBox="0 0 340 218" aria-hidden="true">
+      <defs>
+        <linearGradient id="rise" x2="0" y2="1">
+          <stop stopColor="#ffca80" />
+          <stop offset="1" stopColor="#ff895b" />
+        </linearGradient>
+        <linearGradient id="fade">
+          <stop stopColor="#fff" stopOpacity="0" />
+          <stop offset=".44" stopColor="#fff" />
+        </linearGradient>
+        <mask id="field">
+          <rect width="340" height="218" fill="url(#fade)" />
+        </mask>
+        <pattern id="roof" width="5" height="4" patternUnits="userSpaceOnUse">
+          <path stroke="#9eded1" strokeWidth=".6" d="M0 4L5 0" />
+        </pattern>
+      </defs>
+      <g mask="url(#field)">
+        <g stroke="#a7e3cf" fill="none" opacity=".19">
+          {[85, 102, 120, 139, 159, 181].map((r) => (
+            <circle key={r} cx="241" cy="110" r={r} />
+          ))}
+        </g>
+        <circle cx="241" cy="110" r="65" fill="url(#rise)" />
+        <path
+          fill="#437c70"
+          d="M0 166L95 90l19 8 36-26 24 24 16-4 46 31 42-39 11 2 45-33 20 7v146H0"
+        />
+        <path
+          fill="#235b53"
+          d="M0 166L108 113l42 22 50-23 52 19 30-24 29-6 32-26v130H0"
+        />
+        <g stroke="#f1eac6" strokeWidth="1.5" strokeLinecap="round" fill="none">
+          <path d="M127 52q5-2 8 3 3-6 9-6M154 33q4-1 7 3 2-5 7-5M144 64q3 0 5 3 2-4 6-4" />
+        </g>
+        <g stroke="#92bdab" strokeWidth="1.2" fill="#15473f">
+          <path d="M264 155l3-78h11l3 78M289 147l2-54h10l3 54" />
+          <path strokeWidth="4" d="M267 86h11M291 102h10" />
+          <path d="M119 183v-35l46-25v19l47-25v21l47-26v71Z" />
+          <path fill="url(#roof)" d="M259 112l71 26v45h-71Z" />
+          <path
+            fill="#1a544d"
+            d="M107 186v-23l58-17 41 17v23Z M208 183v-25h103v25Z"
+          />
+        </g>
+        <g fill="#ffdb98">
+          {Array.from({ length: 10 }, (_, i) => (
+            <rect
+              key={i}
+              width="5"
+              height="9"
+              x={216 + i * 9}
+              y="165"
+              opacity={i % 4 === 1 ? 0.45 : 1}
+            />
+          ))}
+          {[127, 136, 145, 176, 185, 194].map((x) => (
+            <rect key={x} x={x} y="165" width="6" height="10" />
+          ))}
+        </g>
+        <path fill="#103e37" d="M0 160Q50 122 110 170T240 180T360 158V218H0Z" />
+        <g stroke="#9ecfbb" strokeWidth=".9" opacity=".6" fill="none">
+          {Array.from({ length: 7 }, (_, i) => (
+            <path
+              key={i}
+              d={`M22 ${148 + i * 6} C110 ${129 + i * 9} 135 ${231 + i * 3} 270 ${175 + i * 6} Q308 ${161 + i * 7} 346 ${170 + i * 6}`}
+            />
+          ))}
+        </g>
+      </g>
+    </svg>
+  );
+}
+function SalesTrace({ values }: { values: number[] }) {
+  const tr = useLabels(),
+    { lakh } = useFormats();
+  const [k, set] = useState(11);
+  const min = Math.min(...values),
+    spread = Math.max(...values) - min || 1;
+  const y = (v: number) => 65 - ((v - min) / spread) * 52;
+  const d = values
+    .map((v, i) => (i ? "L" : "M") + (i * 40 + 20) + " " + y(v))
+    .join(" ");
+  const months = tr(
+    "Dec Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov",
+    "दिस जन फर मार्च अप्रै मई जून जुल अग सित अक्टू नव",
+  ).split(" ");
+  return (
+    <div className="trace">
+      <div className="traceTop">
+        <small>{tr("Monthly sales", "मासिक बिक्री")}</small>
+        <b aria-live="polite">
+          {months[k]} · {lakh(values[k])}
+        </b>
+      </div>
+      <svg viewBox="0 0 480 84" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="water" x2="0" y2="1">
+            <stop stopColor="#58bd9e" stopOpacity=".35" />
+            <stop offset="1" stopColor="#58bd9e" stopOpacity=".015" />
+          </linearGradient>
+        </defs>
+        {[14, 40, 66].map((v) => (
+          <path
+            key={v}
+            d={"M0 " + v + "h480"}
+            stroke="#dce5df"
+            strokeDasharray="3 4"
+          />
+        ))}
+        <path d={d + " V84 H20 Z"} fill="url(#water)" />
+        <path
+          d={d}
+          fill="none"
+          stroke="#157764"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        />
+        <path
+          d={"M" + (20 + k * 40) + " 1v82"}
+          stroke="#49897b"
+          strokeDasharray="3 3"
+        />
+        {values.map((v, i) => (
+          <circle
+            key={i}
+            cx={20 + i * 40}
+            cy={y(v)}
+            r={i === k ? 6 : 4}
+            fill={i === 6 || i === 7 ? "#e68c39" : "#157764"}
+            stroke="white"
+            strokeWidth="2"
+          />
+        ))}
+      </svg>
+      <div className="months">
+        {values.map((v, i) => (
+          <button
+            key={i}
+            aria-pressed={k === i}
+            aria-label={months[i] + " " + lakh(v)}
+            onFocus={() => set(i)}
+            onMouseEnter={() => set(i)}
+            onClick={() => set(i)}
+          >
+            {months[i]}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+function AccessSlip({ v, accepted = false }: { v: View; accepted?: boolean }) {
+  const tr = useLabels();
+  return (
+    <div className="accessSlip">
+      <label>
+        <ShieldCheck />
+        {tr("Lender access", "बैंक की अनुमति")}
+      </label>
+      {[
+        [tr("Sales & existing debt", "बिक्री और कर्ज"), !!v.numbers],
+        [tr("All buyer balances", "सभी खरीदारों का बकाया"), !!v.evidence],
+        [tr("Cash stress tests", "नकदी के अनुमान"), !!v.finance],
+        [
+          tr("Condition history", "शर्त का इतिहास"),
+          !!v.evidence?.replay.length || (accepted && !!v.evidence),
+        ],
+      ].map(([name, ok]) => (
+        <div key={String(name)}>
+          <span>{name}</span>
+          <b className={ok ? "permitted" : ""}>
+            {ok ? <Check /> : <LockKeyhole />}
+            {ok ? tr("Shared", "साझा") : tr("Unavailable", "उपलब्ध नहीं")}
+          </b>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Blocks({ items, open }: { items: Bill[]; open: (b: Bill) => void }) {
   const tr = useLabels();
   const { date, lakh } = useFormats();
@@ -80,6 +283,9 @@ function Blocks({ items, open }: { items: Bill[]; open: (b: Bill) => void }) {
       {items.map((b) => (
         <button
           key={b.ref}
+          aria-label={
+            b.ref + " · " + b.age + tr(" days · ", " दिन · ") + lakh(b.open)
+          }
           title={b.ref + " • " + b.age + tr(" days", " दिन")}
           className={b.age > 60 ? "hot" : "warm"}
           onClick={() => open(b)}
@@ -91,36 +297,57 @@ function Blocks({ items, open }: { items: Bill[]; open: (b: Bill) => void }) {
     </div>
   );
 }
+function Purchase({ data }: { data: NonNullable<View["finance"]> }) {
+  const tr = useLabels(),
+    { lakh } = useFormats();
+  return (
+    <article className="purchase">
+      <b>
+        {tr(
+          "Proposed purchase · quotation pending",
+          "प्रस्तावित खरीद · कोटेशन बाकी है",
+        )}
+      </b>
+      <div className="line">
+        {tr("Assumed machine price", "अनुमानित मशीन मूल्य")}{" "}
+        <b>{lakh(data.funding.price)}</b>
+      </div>
+      <div className="line">
+        {tr("Requested loan", "ऋण की माँग")} <b>{lakh(data.funding.loan)}</b>
+      </div>
+      <div className="line">
+        {tr("Owner contribution", "मालिक का योगदान")} (
+        {data.funding.ownerPercent}%) <b>{lakh(data.funding.contribution)}</b>
+      </div>
+      <small>
+        {tr(
+          "Assumes fresh owner funds at purchase. Verify the source before release. Only the loan attracts EMI.",
+          "खरीद के समय मालिक अलग से पैसा लगाएंगे। ऋण देने से पहले स्रोत जाँचें। किस्त केवल ऋण पर है।",
+        )}
+      </small>
+    </article>
+  );
+}
 function Loan({ data }: { data: NonNullable<View["finance"]> }) {
   const tr = useLabels();
   const { date, lakh } = useFormats();
   const [rate, R] = useState(12),
     [term, T] = useState(60),
     [scenario, S] = useState(0);
-  const payment = emi(450000000, rate, term);
-  const flows = data.monthly.map(
-    (m) =>
-      m.net -
-      payment -
-      (scenario === 1
-        ? m.lost
-        : scenario === 2
-          ? Math.round(m.receipts * 0.15)
-          : 0),
+  const payment = emi(data.funding.loan, rate, term);
+  const scenarios = [0, 1, 2].map((i) =>
+    data.monthly.map(
+      (m) =>
+        m.net -
+        payment -
+        (i === 1 ? m.lost : i === 2 ? Math.round(m.receipts * 0.15) : 0),
+    ),
   );
+  const flows = scenarios[scenario];
   const [month, selectMonth] = useState(11);
-  const max = Math.max(
-    1,
-    ...data.monthly
-      .flatMap((m) => [
-        m.net - payment,
-        m.net - payment - m.lost,
-        m.net - payment - Math.round(m.receipts * 0.15),
-      ])
-      .map(Math.abs),
-  );
+  const max = Math.max(1, ...scenarios.flat().map(Math.abs));
   return (
-    <article>
+    <article className="loanCard">
       <label>
         {tr("Historical replay • ₹45 lakh", "पिछले आँकड़ों पर गणना • ₹45 लाख")}
       </label>
@@ -157,7 +384,10 @@ function Loan({ data }: { data: NonNullable<View["finance"]> }) {
           </select>
         </div>
       </div>
-      <div className="choices">
+      <label>
+        {tr("Compare 12-month cash changes", "12 महीने की नकदी की तुलना")}
+      </label>
+      <div className="choices compare">
         {[
           tr("Base", "सामान्य"),
           tr("No Sunrise", "सनराइज से शून्य"),
@@ -165,10 +395,12 @@ function Loan({ data }: { data: NonNullable<View["finance"]> }) {
         ].map((l, i) => (
           <button
             key={l}
+            aria-pressed={scenario === i}
             className={scenario === i ? "active" : ""}
             onClick={() => S(i)}
           >
-            {l}
+            <span>{l}</span>
+            <b>{lakh(scenarios[i].reduce((a, b) => a + b, 0))}</b>
           </button>
         ))}
       </div>
@@ -182,10 +414,7 @@ function Loan({ data }: { data: NonNullable<View["finance"]> }) {
           "किस्त के बाद मासिक नकदी • दिस॰ 2025 – नव॰ 2026",
         )}
       </small>
-      <div className="line">
-        <b>{tr("12-month net change", "12 महीने का कुल बदलाव")}</b>
-        <strong>{lakh(flows.reduce((a, b) => a + b, 0))}</strong>
-      </div>
+
       <div className="chart">
         {flows.map((v, i) => (
           <button
@@ -287,7 +516,7 @@ function Replay({
   }, [idx, playing]);
   const r = e.replay[idx];
   return (
-    <article>
+    <article className={"history " + (r.over60 ? "failed" : "passed")}>
       <div className="line">
         <label>{tr("Living conditions", "शर्त की जाँच")}</label>
         <b className={r.over60 ? "bad" : "ok"}>
@@ -305,6 +534,10 @@ function Replay({
         {tr("Historical replay •", "पुराने रिकॉर्ड •")} {date(r.day!)} •{" "}
         {lakh(r.outstanding!)} {tr("unpaid", "बकाया")}{" "}
       </p>
+      <div className="conditionAmount" aria-live="polite" key={idx}>
+        <b>{lakh(r.over60 ?? 0)}</b>
+        <span>{tr("unpaid over 60 days", "60 दिन से अधिक बकाया")}</span>
+      </div>
       <Blocks items={r.open} open={open} />
       <p>
         {tr("! Over 60 days – Up to 60 days", "! 60 दिन से अधिक   – 60 दिन तक")}
@@ -323,10 +556,17 @@ function Replay({
               "सभी बकाया बिल 60 दिन तक के हैं।",
             )}
       </aside>
-      <div className="choices">
+      <div className="choices timeline">
         {e.replay.map((r, i) => (
           <button
             key={r.day}
+            aria-label={
+              date(r.day!) +
+              " · " +
+              tr(r.status, r.over60 ? "शर्त पूरी नहीं हुई" : "शर्त पूरी हुई")
+            }
+            aria-pressed={i === idx}
+            data-failed={!!r.over60}
             className={idx === i ? "active" : ""}
             onClick={() => {
               play(false);
@@ -347,6 +587,7 @@ function Replay({
           play(!playing);
         }}
       >
+        {playing ? <Pause /> : <Play />}
         {playing ? tr("Pause", "रोकें") : tr("Play history", "पुराने रिकॉर्ड चलाएँ")}
       </button>
       <small>
@@ -364,7 +605,7 @@ function Figures({ v }: { v: View }) {
   const { date, lakh } = useFormats();
   const n = v.numbers;
   return (
-    <article>
+    <article className="figures">
       <label>{tr("From books • 29 Nov 2026", "बहीखाते से • 29 नवंबर 2026")}</label>
       <h2>{tr("Business summary", "कारोबार का सार")}</h2>
       {n ? (
@@ -382,23 +623,7 @@ function Figures({ v }: { v: View }) {
             {tr("Top three buyers", "तीन सबसे बड़े ग्राहकों का हिस्सा")}{" "}
             <b>{n.top.toFixed(2)}%</b>
           </div>
-          <div className="salesStrip" aria-hidden="true">
-            {n.months.map((m, i) => (
-              <i
-                key={i}
-                style={{
-                  height: (100 * m) / Math.max(...n.months) + "%",
-                  background: [6, 7].includes(i) ? "#b96a13" : "#28745d",
-                }}
-              />
-            ))}
-          </div>
-          <small>
-            {tr(
-              "Monthly sales · Dec – Nov · June and July highlighted",
-              "मासिक बिक्री · दिसंबर से नवंबर · जून और जुलाई अलग रंग में",
-            )}
-          </small>
+          <SalesTrace values={n.months} />
           <details>
             <summary>{tr("Why did sales fall?", "बिक्री क्यों घटी?")}</summary>
             {n.units.slice(5, 9).map((qty, i) => (
@@ -500,6 +725,14 @@ function Dashboard({ toggle }: { toggle: () => void }) {
     [q, Q] = useState("");
   const key = useRef(""),
     version = useRef(-1);
+  useEffect(() => {
+    if (!bill) return;
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") BillOpen(undefined);
+    };
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [bill]);
   function go(t: string) {
     Tab(t);
     Msg("");
@@ -609,12 +842,16 @@ function Dashboard({ toggle }: { toggle: () => void }) {
     ["Bills", FileText],
     ["Loan", Wallet],
     ["Share", Handshake],
-    ["Ask", MessageCircle],
+    ["Ask", Sparkles],
   ] as const;
   const locked = (
-    <article>
+    <article className="lockCard">
       <LockKeyhole />
-      <h2>{tr("Cannot assess", "आकलन अधूरा")}</h2>
+      <h2>
+        {tab === "Home"
+          ? tr("What’s missing?", "क्या बाकी है?")
+          : tr("Cannot assess", "आकलन अधूरा")}
+      </h2>
       <p>
         {" "}
         {tr(
@@ -622,6 +859,7 @@ function Dashboard({ toggle }: { toggle: () => void }) {
           "कुछ रिकॉर्ड साझा नहीं हुए हैं। संबंधित कुल राशि, अनुमान और प्रमाण उपलब्ध नहीं हैं।",
         )}{" "}
       </p>
+      <AccessSlip v={v} />
       <button onClick={() => go("Share")}>
         {" "}
         {tr("Request evidence", "प्रमाण माँगें")} <ArrowRight />
@@ -629,7 +867,8 @@ function Dashboard({ toggle }: { toggle: () => void }) {
     </article>
   );
   const chat = (
-    <article>
+    <article className="chatCard">
+      <Sparkles />
       <label>
         {tr("Ask in English or हिंदी • Tally", "हिंदी या अंग्रेज़ी में पूछें • Tally")}
       </label>
@@ -669,6 +908,7 @@ function Dashboard({ toggle }: { toggle: () => void }) {
               "कुल बिक्री",
               "मौजूदा कर्ज",
               "किस्त कितनी होगी?",
+              "मालिक का योगदान कितना है?",
               "शीर्ष तीन ग्राहक",
               "जून में बिक्री क्यों घटी?",
               "अक्टूबर की शर्त",
@@ -680,6 +920,7 @@ function Dashboard({ toggle }: { toggle: () => void }) {
               "Annual sales",
               "Existing debt",
               "Can I afford it?",
+              "Owner contribution?",
               "Top three buyers?",
               "Why did June sales fall?",
               "October condition?",
@@ -879,10 +1120,32 @@ function Dashboard({ toggle }: { toggle: () => void }) {
       <header>
         <div className="line">
           <div className="brand">
-            <i />
-            <i />
-            <i /> {tr("Horizon", "Horizon")}{" "}
-          </div>
+            <HorizonMark />
+            Horizon
+          </div>{" "}
+          <nav>
+            {links.map(([name, Icon]) => (
+              <button
+                key={name}
+                aria-current={tab === name ? "page" : undefined}
+                onClick={() => go(name)}
+                className={tab === name ? "active" : ""}
+              >
+                <Icon />
+                {tr(
+                  name === "Share" && !owner ? "Requests" : name,
+                  {
+                    Home: "होम",
+                    Bills: "बिल",
+                    Loan: "ऋण",
+                    Share: owner ? "साझा करें" : "अनुरोध",
+                    Ask: "पूछें",
+                  }[name],
+                )}
+                {name === "Share" && s.request && !s.reply ? " •" : ""}
+              </button>
+            ))}
+          </nav>{" "}
           <div className="wrap">
             <button
               className="language"
@@ -892,6 +1155,7 @@ function Dashboard({ toggle }: { toggle: () => void }) {
                 Msg("");
               }}
             >
+              <Languages />
               {tr("हिंदी", "English")}
             </button>
             <b className="badge">
@@ -911,7 +1175,7 @@ function Dashboard({ toggle }: { toggle: () => void }) {
           </div>
         </div>
       </header>
-      <main>
+      <main className={owner ? "owner" : "lender"}>
         <div className="line intro">
           <div>
             <label>
@@ -921,7 +1185,6 @@ function Dashboard({ toggle }: { toggle: () => void }) {
                     "Credit review  /  machinery finance",
                     "ऋण समीक्षा / मशीन",
                   )}{" "}
-              {tr("· 29 NOV 2026", "· 29 नवंबर 2026")}{" "}
             </label>
             <h1>
               {owner
@@ -929,36 +1192,22 @@ function Dashboard({ toggle }: { toggle: () => void }) {
                 : "Shree Ganesh Polymers"}
             </h1>
             <p>
+              <MapPin />
               {tr(
-                "Chakan, Pune / ₹45 lakh machine loan",
+                "Chakan, Pune   ·   ₹45 lakh machine loan",
                 "चाकण, पुणे / मशीन के लिए ₹45 लाख का ऋण",
               )}
             </p>
           </div>
-          <div className="circle">{owner ? "MK" : "MI"}</div>
+          <div className="asof">
+            <CalendarDays />
+            <div>
+              <small>{tr("Books through", "बहीखाते की तारीख")}</small>
+              <b>{tr("29 Nov 2026", "29 नवंबर 2026")}</b>
+            </div>
+          </div>
         </div>
-        <nav>
-          {links.map(([name, Icon]) => (
-            <button
-              key={name}
-              onClick={() => go(name)}
-              className={tab === name ? "active" : ""}
-            >
-              <Icon />
-              {tr(
-                name === "Share" && !owner ? "Requests" : name,
-                {
-                  Home: "होम",
-                  Bills: "बिल",
-                  Loan: "ऋण",
-                  Share: owner ? "साझा करें" : "अनुरोध",
-                  Ask: "पूछें",
-                }[name],
-              )}
-              {name === "Share" && s.request && !s.reply ? " •" : ""}
-            </button>
-          ))}
-        </nav>
+
         {error && <aside>{error}</aside>}
         {message && <aside role="status">{message}</aside>}
         {tab === "Access" && (
@@ -977,11 +1226,15 @@ function Dashboard({ toggle }: { toggle: () => void }) {
           </article>
         )}
         {tab === "Home" && (
-          <div className="grid2">
+          <div className="grid2 dashboard">
             <div>
               {owner && c ? (
-                <article className="hero">
-                  <label>{tr("Call first", "पहले फ़ोन करें")}</label>
+                <article className="hero priority">
+                  <Mill />
+                  <label>
+                    <PhoneCall />
+                    {tr("Call first", "पहले फ़ोन करें")}
+                  </label>
                   <h2>{c.name}</h2>
                   <h1>
                     {lakh(c.total.value).replace("L", tr(" lakh", " लाख"))}
@@ -994,14 +1247,24 @@ function Dashboard({ toggle }: { toggle: () => void }) {
                     )}{" "}
                     {date(c.last!)}
                   </p>
+                  <div className="scan">
+                    <span>{tr("Invoice trail", "बिल का विवरण")}</span>
+                    <span>
+                      {tr("Select a bill for proof", "प्रमाण के लिए बिल चुनें")}{" "}
+                      <ArrowUpRight />
+                    </span>
+                  </div>
                   <Blocks items={c.open} open={BillOpen} />
-                  <p>
-                    {c.open.filter((b) => b.age > 60).length}{" "}
-                    {tr(
-                      "bills over 60 days old total",
-                      "बिल 60 दिन से पुराने हैं। कुल राशि",
-                    )}{" "}
-                    {lakh(c.old.value)}.
+                  <p className="alarm">
+                    <CircleAlert />
+                    <span>
+                      {c.open.filter((b) => b.age > 60).length}{" "}
+                      {tr(
+                        "bills over 60 days old total",
+                        "बिल 60 दिन से पुराने हैं। कुल राशि",
+                      )}{" "}
+                      {lakh(c.old.value)}.
+                    </span>
                   </p>
                   <div className="wrap">
                     <button onClick={() => go("Bills")}>
@@ -1010,13 +1273,17 @@ function Dashboard({ toggle }: { toggle: () => void }) {
                     </button>
                     <button className="ghost" onClick={() => go("Reminder")}>
                       {" "}
+                      <MessageSquareText />
                       {tr("Write message", "संदेश लिखें")}{" "}
                     </button>
                   </div>
                 </article>
               ) : (
-                <article className="hero">
-                  <label>{tr("Indicative assessment", "प्रारंभिक आकलन")}</label>
+                <article className="hero decision">
+                  <label>
+                    <ShieldCheck />
+                    {tr("Indicative assessment", "प्रारंभिक आकलन")}
+                  </label>
                   <h2>
                     {finance
                       ? tr("Conditional review", "शर्तों के साथ समीक्षा")
@@ -1033,6 +1300,18 @@ function Dashboard({ toggle }: { toggle: () => void }) {
                           "रिकॉर्ड अधूरे हैं। भुगतान क्षमता जाँचने के लिए अनुमति माँगें।",
                         )}
                   </p>
+                  {finance && e && s.answer === "Accepted" && (
+                    <div className="checkpoint">
+                      <Clock3 />{" "}
+                      {tr("Latest check · 29 Nov", "अंतिम जाँच · 29 नव")}{" "}
+                      <b>
+                        {tr(
+                          e.replay[3].status,
+                          e.replay[3].over60 ? "शर्त पूरी नहीं हुई" : "शर्त पूरी हुई",
+                        )}
+                      </b>
+                    </div>
+                  )}
                   <button onClick={() => go("Share")}>
                     {" "}
                     {tr("Review requests", "अनुरोध देखें")} <ArrowRight />
@@ -1061,8 +1340,25 @@ function Dashboard({ toggle }: { toggle: () => void }) {
             <div>
               {owner ? (
                 <>
-                  <article>
+                  <article className="machine">
+                    {finance && (
+                      <div
+                        className="ratio"
+                        style={{
+                          background:
+                            "conic-gradient(#16765e " +
+                            (100 - finance.funding.ownerPercent) +
+                            "%,#ffba73 0)",
+                        }}
+                      >
+                        <div>
+                          <b>{100 - finance.funding.ownerPercent}%</b>
+                          <small>{tr("financed", "ऋण")}</small>
+                        </div>
+                      </div>
+                    )}
                     <label>
+                      <Landmark />
                       {tr("Machine loan • ₹45 lakh", "मशीन ऋण • ₹45 लाख")}
                     </label>
                     <strong>
@@ -1075,6 +1371,18 @@ function Dashboard({ toggle }: { toggle: () => void }) {
                         "12% ब्याज और 60 महीने पर अनुमानित किस्त",
                       )}
                     </p>
+                    {finance && (
+                      <div className="funds">
+                        <span>
+                          {tr("Assumed cost", "अनुमानित मूल्य")}{" "}
+                          <b>{lakh(finance.funding.price)}</b>
+                        </span>
+                        <span>
+                          {tr("Owner share", "मालिक का हिस्सा")}{" "}
+                          <b>{lakh(finance.funding.contribution)}</b>
+                        </span>
+                      </div>
+                    )}
                     <button onClick={() => go("Loan")}>
                       {" "}
                       {tr("Check affordability", "किस्त का असर देखें")}{" "}
@@ -1211,14 +1519,42 @@ function Dashboard({ toggle }: { toggle: () => void }) {
           (finance ? (
             <div className="grid2">
               <Loan data={finance} />
-              <Figures v={v} />
+              <div>
+                <Purchase data={finance} />
+                <Figures v={v} />
+              </div>
             </div>
           ) : (
             locked
           ))}
         {tab === "Ask" && chat}
         {tab === "Share" && (
-          <div className="grid2">
+          <div className="grid2 sharing">
+            <div className="steps">
+              {[
+                tr("Request", "अनुरोध"),
+                tr("Reply", "जवाब"),
+                tr("Condition", "शर्त"),
+                tr("Decision", "निर्णय"),
+              ].map((step, i) => {
+                const done = [s.request, s.reply, s.proposed, s.answer];
+                return (
+                  <div
+                    key={i}
+                    data-stage={
+                      done[i]
+                        ? "done"
+                        : i === 0 || done[i - 1]
+                          ? "next"
+                          : "later"
+                    }
+                  >
+                    <b>{done[i] ? <Check /> : i + 1}</b>
+                    {step}
+                  </div>
+                );
+              })}
+            </div>
             <div>
               {owner ? (
                 <article>
@@ -1294,6 +1630,10 @@ function Dashboard({ toggle }: { toggle: () => void }) {
                   {preview && (
                     <aside>
                       <b>{tr("Lender preview", "बैंक का दृश्य")}</b>
+                      <AccessSlip
+                        v={preview}
+                        accepted={s.answer === "Accepted"}
+                      />
                       <p>
                         {preview.finance
                           ? tr("Conditional review", "शर्तों के साथ समीक्षा")
@@ -1351,7 +1691,11 @@ function Dashboard({ toggle }: { toggle: () => void }) {
               <label>
                 {tr("From books • Sales voucher", "बहीखाते से • बिक्री वाउचर")}
               </label>
-              <button className="quiet" onClick={() => BillOpen(undefined)}>
+              <button
+                aria-label={tr("Close invoice", "बिल बंद करें")}
+                className="quiet"
+                onClick={() => BillOpen(undefined)}
+              >
                 <X />
               </button>
             </div>

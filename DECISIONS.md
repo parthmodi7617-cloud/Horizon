@@ -33,3 +33,15 @@ Sunrise can now be withheld independently of the other open customers. Withholdi
 - The chart keeps one scale across scenarios for each set of terms. Independent rescaling could conceal how much cash deteriorates.
 - The lender gets the historical replay only after acceptance. Full invoice disclosure still lets a lender calculate age independently.
 - Review the draft recommendation, rejection criteria and documents in THINKING.md. Both teammates should record their own tradeoffs and contributions.
+
+## Organiser clarification · 24 December 2026
+
+The loan amount is fixed at ₹45 lakh. A proposed 20% contribution on purchase price gives the bank an initial margin and requires less upfront money than a 25% share. The assumed owner funds come from outside business operating cash. If funded from the business instead, deduct ₹11.25 lakh once at purchase and reassess liquidity. Verify the actual quote and payment source. Neither the percentage nor price is a challenge requirement.
+
+Treat the original capital ledger for Rajesh Mehta as Mr. Kulkarni’s. Do not create a second capital account or count the same balance twice.
+
+## Interface review
+
+The owner sees a recommended call and eight invoice tickets in the current example. The click target is the invoice itself. Colour and a symbol both communicate age. The amount shown in each cash scenario is the net movement for the full period, so comparing one customer with a sales decline requires no mental arithmetic. The historical view has a separate date and amount from the latest lender assessment.
+
+Review with the team whether a first-time user can identify the most urgent customer, open the October evidence, and describe the effect of withdrawing permission.

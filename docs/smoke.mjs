@@ -27,9 +27,21 @@ try {
   await wait(l, "Cannot assess");
   await o.goto(url + "#owner=" + fs.readFileSync("data/owner.key", "utf8"));
   await wait(o, "Namaste");
+  const checkWidth = async (p) => {
+    if (
+      await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)
+    )
+      throw Error("Page overflow");
+  };
+  await o.setViewportSize({ width: 1440, height: 960 });
+  await o.waitForTimeout(1000);
+  await o.screenshot({ path: "docs/Desktop.png" });
+  await o.locator(".months button").nth(6).click();
+  await wait(o, "Jun · ₹46.77L");
+  await o.setViewportSize({ width: 360, height: 820 });
   await click(o, "हिंदी");
   await wait(o, "नमस्ते");
-  await o.waitForTimeout(400);
+  await o.waitForTimeout(900);
   await o.screenshot({ path: "docs/Hindi.png" });
   await click(o, "पूछें");
   await click(o, "सनराइज को अशोका से पहले फोन क्यों करें?");
@@ -38,17 +50,25 @@ try {
     throw Error("Hindi overflow");
   await click(o, "English");
   await click(o, "Home");
-  await o.waitForTimeout(400);
+  await o.waitForTimeout(900);
   await o.screenshot({ path: "docs/Owner.png" });
+  await checkWidth(o);
   await click(o, "See bills");
+  await checkWidth(o);
   await click(o, "0186");
   await wait(o, "Sales voucher");
   await o.locator(".shade button").click();
   await click(o, "Loan");
   await o.locator(".chart button").first().click();
   await wait(o, "2025-12");
+  await checkWidth(o);
   await click(o, "Sales −15%");
-  await wait(o, "69.81L");
+  await o.locator(".compare .active").getByText("69.81L").waitFor();
+  await o.setViewportSize({ width: 1400, height: 1020 });
+  await o.waitForTimeout(500);
+  await o.screenshot({ path: "docs/Loan.png" });
+  await o.setViewportSize({ width: 360, height: 820 });
+  await checkWidth(o);
   await click(o, "No Sunrise");
   await click(o, "Ask");
   await click(o, "पहले किसे फोन करें?");
@@ -56,10 +76,12 @@ try {
   await click(o, "SGP/2608/0186");
   await wait(o, "Sales voucher");
   await o.locator(".shade button").click();
+  await checkWidth(o);
   await click(o, "Share");
   await o.locator("input").first().check();
   await click(o, "Preview");
   await wait(o, "Lender preview");
+  await checkWidth(o);
   await click(o, "Confirm sharing");
   await wait(l, "Net sales");
   await click(l, "Ask");
@@ -92,6 +114,8 @@ try {
   await wait(l, "Cannot assess");
   if ((await l.locator("body").innerText()).includes("Sunrise"))
     throw Error("leak");
+  await l.waitForTimeout(500);
+  await l.screenshot({ path: "docs/Privacy.png" });
   await click(l, "Bills");
   await wait(l, "Bharat Rail");
   if ((await l.locator("body").innerText()).includes("Sunrise"))

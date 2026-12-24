@@ -1,3 +1,4 @@
+import { funding } from "./funding.ts";
 import type { DatabaseSync } from "node:sqlite";
 import { analyse, bills, condition, emi, sunrise } from "./finance.ts";
 export const dates = ["2026-08-31", "2026-09-30", "2026-10-31", "2026-11-29"];
@@ -129,6 +130,7 @@ export function view(
   const finance =
     summary && full
       ? {
+          funding,
           monthly,
           low: x.lowest.balance,
           day: x.lowest.day,

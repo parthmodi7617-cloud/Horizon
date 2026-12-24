@@ -2,6 +2,18 @@
 
 Owner-only working paper • 2026-11-29 • Shree Ganesh Polymers
 
+## Purchase assumptions and owner identity
+
+
+
+Assumed price ₹56,25,000.00 = requested loan ₹45,00,000.00 + proposed fresh owner contribution ₹11,25,000.00 (20%). Verify both the quotation and the contribution.
+
+
+
+Source ledger “Capital - Rajesh Mehta” maps to “Capital - Mr. Kulkarni” per the organiser. The original ledger is preserved. Its balance is not proof of available cash.
+
+
+
 ## Reconciliation
 
 |Measure|Result|
@@ -64,7 +76,7 @@ Loan of ₹45 lakh at 12% for 60 months. Illustrative EMI of ₹1,00,100.01. Eac
 2026-10|₹61,50,140.50|₹2,61,347.36|₹1,61,247.35|₹1,61,247.35|₹-7,42,872.99
 2026-11|₹56,77,118.00|₹-11,52,633.19|₹-12,52,733.20|₹-12,52,733.20|₹-19,98,982.02
 
-The full-year replay removes actual Sunrise receipts once. The sales stress assumes 15% lower sales cause 15% lower receipts in the same months. Both keep supplier payments, costs, GST and existing debt service unchanged. Equipment purchase offsets disbursement. No new machine earnings assumed.
+The full-year replay removes actual Sunrise receipts once. The sales stress assumes 15% lower sales cause 15% lower receipts in the same months. Both keep supplier payments, costs, GST and existing debt service unchanged. Fresh owner funds and loan proceeds together offset the purchase at inception. No new machine earnings assumed.
 
 ## Exceptions
 

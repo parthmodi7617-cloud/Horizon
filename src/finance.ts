@@ -1,3 +1,4 @@
+import { funding } from "./funding.ts";
 import type { DatabaseSync } from "node:sqlite";
 export const sunrise = "Sunrise Agro Equipment";
 export const sum = (ns: number[]) => ns.reduce((a, b) => a + b, 0);
@@ -68,7 +69,7 @@ export function condition(
     ids: all.flatMap((b) => b.ids),
   };
 }
-export function emi(principal = 450000000, annual = 12, months = 60) {
+export function emi(principal = funding.loan, annual = 12, months = 60) {
   if (
     !Number.isInteger(months) ||
     months <= 0 ||

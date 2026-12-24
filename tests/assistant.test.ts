@@ -113,3 +113,25 @@ test("two-party comparison respects sharing and references both buyers", () => {
     246199, 201937, 207873, 243044,
   ]);
 });
+
+import { funding, displayLedger, sourceCapital } from "../src/funding.ts";
+import { emi } from "../src/finance.ts";
+test("price includes fresh owner funds once, EMI applies to loan alone", () => {
+  expect(funding.loan).toBe(450000000);
+  expect(funding.price).toBe(562500000);
+  expect(funding.contribution).toBe(112500000);
+  expect(funding.contribution + funding.loan - funding.price).toBe(0);
+  expect(emi()).toBe(10010001);
+});
+test("capital alias preserves the ledger and maps only the identified owner", () => {
+  const row = db.prepare("SELECT name FROM ledgers WHERE name=?").get(sourceCapital);
+  expect(displayLedger(String(row?.name))).toBe("Capital - Mr. Kulkarni");
+  expect(displayLedger("Sales")).toBe("Sales");
+});
+test("purchase assumptions are bilingual and respect lender access", () => {
+  for(const question of ["Owner contribution?", "मालिक का योगदान कितना है?"]){
+    const result=ask(v,question);
+    for(const figure of ["56.25","45.00","11.25","20%"]) expect(result.text).toContain(figure);
+    expect(ask(view(db,false),question).status).toBe("restricted");
+  }
+});
