@@ -44,6 +44,7 @@ test("permission changes, two-way request, and revocation", () => {
   update(true, "share", { summary: true, collections: false });
   expect(view(db, false).s.answer).toBe("");
   expect(view(db, false).s.reply).toBe("");
+  expect(view(db, false).s.request).toBe("");
   expect(view(db, false).evidence).toBeNull();
   expect(view(db, true).evidence).toBeTruthy();
   expect(() =>

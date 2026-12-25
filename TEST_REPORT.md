@@ -1,17 +1,28 @@
-# Horizon UI verification
+# Horizon verification · 25 December 2026
 
-The Linux test environment used Node.js 24.24.0. No provider credentials were used.
+The uploaded v2 baseline passed 84 tests. Eleven additional checks cover invoice history, authorisation, comparisons, intent routing and Marathi fallback.
 
 | Check | Result |
 |---|---|
-| TypeScript check | Passed |
-| Vitest | 67 tests across three files passed |
-| Next.js production build | Passed |
-| Chromium owner at 360 × 820 and lender at 1300 × 880 | Passed on a disposable production-mode copy |
-| Hindi comparison | Both buyer amounts, age, evidence and permission denial tested. No horizontal overflow on the mobile comparison screen. |
-| Loan | Selected monthly bar and both stresses. Checked the ₹69.81 lakh drop. |
-| Lender loop | Summary-only refusal, request, disclosure, reply, proposal, acceptance, playback, pause, October failure, withholding and refusal passed. |
+| Clean install | npm ci with the supplied lockfile on Linux, Node.js 24.24.0 |
+| Unit and integration tests | 95 passed across five files |
+| Static checks | TypeScript passed |
+| Production build | Next.js production build passed |
+| Mobile owner | 360 × 820, English and Hindi, invoice proof, monthly cash, sales stress and preview |
+| Lender | 1300 × 880, restricted answer, access request, reply, proposal and acceptance |
+| Invoice history | First failed check, September to October on one invoice, owner withdrawal with evidence open |
+| Privacy | The open invoice closes on refresh, the lender loses the assessment and the restricted question is refused |
 
-See docs/smoke.mjs and the six screenshots. Test coverage includes 16 paired English and Hindi prompts, a separate two-buyer comparison and simulated provider responses. No live Groq request, Windows run, Docker build, public deployment or human translation review was performed. The demo does not provide production security or a complete inference audit.
+## Browser reproduction
 
-The 24 December update adds three tests for the funding calculation, the owner alias and bilingual responses with access checks. The updated walkthrough also checks the June data point, the sales stress selection and overflow on core phone screens.
+Use an isolated copy with an empty workflow. Start the production server on loopback port 3000. In a second terminal in the same copy, run these Linux shell commands. This changes the sample workflow and regenerates screenshots.
+
+```bash
+npm install --no-save --package-lock=false playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+export HORIZON_TEST_COPY=yes
+node docs/smoke.mjs
+```
+
+The bundled Chromium distribution targets Linux. On Windows, use WSL for browser automation. Normal local operation does not need browser testing dependencies. The verification run installed those packages outside the app and ran the same script from that directory.
+
+The browser walkthrough uses the local answer path. No real lender, external provider, live deployment, Windows runtime, translation review or production security audit was tested. Withdrawal changes future access. It cannot erase information already observed.

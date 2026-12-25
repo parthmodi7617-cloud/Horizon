@@ -93,6 +93,9 @@ export function view(
   const monthly = x.monthly.map((m) => ({
     month: m.month,
     net: m.net.value,
+    after: m.after,
+    lowerSales: m.lowerSales,
+    zeroSunrise: m.zeroSunrise,
     lost: m.lost.value,
     receipts: m.inflow.value,
   }));
@@ -106,6 +109,7 @@ export function view(
           .all()
           .map((row) => Number(row.qty)),
         top: x.top3.value,
+        topNames: full ? x.buyers.slice(0, 3).map((b) => b.name) : [],
         debt: x.debt.value,
         months: x.monthly.map((m) => m.sales.value),
         salesRefs: full ? x.monthly.map((m) => m.sales.ids[0]) : [],

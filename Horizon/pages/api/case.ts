@@ -1,8 +1,12 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
-import { view, ask, change } from "../../src/case";
-export default function handler(req: NextApiRequest, res: NextApiResponse) {
+import { view, state, change } from "../../src/case";
+import { respond } from "../../src/assistant";
+export default async function handler(
+  req: NextApiRequest,
+  res: NextApiResponse,
+) {
   res.setHeader("Cache-Control", "private,no-store");
   if (
     req.method !== "POST" ||
@@ -28,6 +32,7 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
         throw Error("Preview unavailable.");
       const result = view(db, false, {
         collections: b.collections,
+        limited: b.limited === true,
         summary: b.summary,
       });
       db.exec("COMMIT");
@@ -35,26 +40,21 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
     }
     if (!["view", "ask"].includes(b.action)) change(db, owner, b);
     const data = view(db, owner);
-    const result =
-      b.action === "ask"
-        ? {
-            ...ask(data, String(b.note).slice(0, 400)),
-            version: data.s.version,
-          }
-        : data;
     db.exec("COMMIT");
-    res.json(result);
+    if (b.action !== "ask") return res.json(data);
+    const answer = await respond(data, String(b.note || "").slice(0, 400));
+    if (state(db).version !== data.s.version)
+      return res.status(409).json({ error: "Sharing changed. Ask again." });
+    return res.json({ ...answer, version: data.s.version });
   } catch (err) {
     if (db.isTransaction) db.exec("ROLLBACK");
-    res
-      .status(409)
-      .json({
-        error:
-          err instanceof Error &&
-          /^(Action unavailable|Record changed)/.test(err.message)
-            ? err.message
-            : "Unable to complete that request.",
-      });
+    res.status(409).json({
+      error:
+        err instanceof Error &&
+        /^(Action unavailable|Record changed)/.test(err.message)
+          ? err.message
+          : "Unable to complete that request.",
+    });
   } finally {
     db.close();
   }

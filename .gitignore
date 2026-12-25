@@ -1,10 +1,10 @@
 node_modules/
-data/*.sqlite*
+*.sqlite*
+*.db
+*.db-*
 data/evidence.json
-.env
-.env.local
 
-data/owner.key
+owner.key
 .next/
 next-env.d.ts
 *.tsbuildinfo

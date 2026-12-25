@@ -1734,3 +1734,57 @@ html[lang="hi"] :is(h1, h2, h3, button, strong, label) {
     font-size: 14px;
   }
 }
+
+/* Collection evidence and checkpoint inspection */
+body {background: radial-gradient(ellipse at 95% 0%,#e3efe7,transparent 45%),#f4f6f1;}
+header {box-shadow:0 4px 24px #13383205}
+.intro label {color:#377566}
+.dashboard .hero {box-shadow:0 12px 26px -14px #0c392f80;background:linear-gradient(122deg,#082f2b 8%,#115448);}
+.dashboard .hero.decision {background:radial-gradient(ellipse at right top,#276456,transparent 62%),#0c3933}
+.priorityProof {border:1px solid #ffffff32;background:#042e284d;border-radius:13px;padding:0;margin:12px 0;color:#fff;}
+.priorityProof summary {display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;padding:12px 14px;color:#e7ffcd;font-weight:620;}
+.priorityProof summary::after {display:none}
+.priorityProof summary svg:last-child {margin-left:auto}
+.priorityProof[open] summary svg:last-child {transform:rotate(90deg)}
+.proofContent {padding:0 15px 14px;font-size:13px}
+.proofContent small,.barLabels {color:#d0e7de;font-size:12px}
+.barValues,.barLabels,.cashStrip>div {display:flex;justify-content:space-between;gap:5px;align-items:center}
+.barValues {margin:9px 0 5px}
+.barValues b:last-child {color:#ffc6ac}
+.barRail,.barRail i,.barRail em {display:block;height:8px;border-radius:8px;}
+.barRail {background:#ffffff1c;margin-bottom:10px}
+.barRail i {background:#a5dcca}
+.barRail em {background:repeating-linear-gradient(120deg,#ff9678 0 4px,#ffbb9e 4px 7px)}
+.cashStrip {padding:13px 0 15px;font-size:13px;font-weight:600}
+.cashStrip b {color:#9d3c22}
+.cashStrip small {font-size:11px;font-weight:500;color:#526c65}
+.cashTicks {margin:7px 0 4px}
+.cashTicks span {flex:1;text-align:center;border-radius:5px;background:#d9f1e6;color:#096149;font-weight:750;line-height:22px}
+.cashTicks span[data-loss=true] {background:#ffdfd2;color:#942e18}
+.billTrail {margin-top:16px;padding:16px 0 0;border-top:1px dashed #bfcec9}
+.billTrail p {margin:4px 0;font-size:13px}
+.ageTrack {display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:6px;margin:12px 0}
+.ageTrack button {flex-direction:column;padding:10px 0;font-size:12px;gap:3px;color:#185244;background:#e6f4eb;border:2px solid transparent}
+.ageTrack button[data-old=true] {color:#993819;background:#ffebe2}
+.ageTrack button[aria-pressed=true] {border-color:currentColor;box-shadow:0 3px 8px #143b3012}
+.ageTrack button:disabled {background:#f5f6f5;color:#66736d}
+.shade .ageTrack strong {font-size:20px;letter-spacing:-.5px}
+.turning {margin:12px 0;padding:11px 13px;border:1px solid #dfe9e3;border-radius:14px;background:#f5f8f5;}
+.turning button {padding:0;background:transparent;color:#105d4d;min-height:32px;font-size:13px;text-align:left}
+.turning button:hover {text-decoration:underline}
+.turning svg {width:15px;flex-shrink:0}
+.turning .wrap {margin-top:6px;gap:6px}
+.turning .wrap button {background:white;color:#943518;border:1px solid #f1d6cc;padding:5px 8px;font-size:12px;gap:5px}
+.turning small {font-size:12px}
+@media(max-width:600px){
+  .priorityProof summary,.barValues,.cashStrip {font-size:12px}
+  .priorityProof summary {padding:10px}
+  .proofContent {padding:0 10px 10px}
+  .ageTrack {gap:3px}
+  .ageTrack button {font-size:10px}
+  .shade .ageTrack strong {font-size:16px}
+  .turning {padding:8px}
+  .turning .wrap button {font-size:11px;gap:3px}
+  .turning .wrap button svg:first-child {display:none}
+  .cashStrip .cashTicks {gap:3px}
+}

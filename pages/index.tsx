@@ -1,3 +1,4 @@
+import { firstFailure, traceBill } from "../src/trail";
 import { createContext, useContext } from "react";
 const Hindi = createContext(false);
 function choice(a: string) {
@@ -494,6 +495,51 @@ function Loan({ data }: { data: NonNullable<View["finance"]> }) {
     </article>
   );
 }
+function BillTrail({e, bill, open}: {
+  e: NonNullable<View["evidence"]>;
+  bill: Bill;
+  open: (bill: Bill) => void;
+}) {
+  const tr = useLabels();
+  const {date, lakh} = useFormats();
+  const series = traceBill(e, bill.ref);
+  if (!series.some(r => r.bill)) return null;
+  return <section className="billTrail">
+    <b>{tr("Follow this invoice", "इस बिल का इतिहास")}</b>
+    <p>{tr("Historical replay · choose a checkpoint", "पुराने रिकॉर्ड · तारीख चुनें")}</p>
+    <div className="ageTrack">{series.map(({day,bill:b,flagged}) =>
+      <button key={day} disabled={!b} data-old={flagged}
+        aria-pressed={!!b && b.age === bill.age}
+        onClick={() => b && open(b)}>
+        <span>{date(day).split(" ").slice(0,2).join(" ")}</span>
+        <strong>{b ? b.age + tr("d"," दिन") : "—"}</strong>
+        <span>{b ? lakh(b.open) : tr("No entry","रिकॉर्ड नहीं")}</span>
+      </button>
+    )}</div>
+    <small>{bill.age > 60 ? tr("Over 60 days at this checkpoint.", "इस तारीख पर 60 दिन से पुराना।") : tr("Within 60 days at this checkpoint.", "इस तारीख पर 60 दिन के भीतर।")} {tr("Age is measured from issue, not a payment deadline.", "उम्र बिल की तारीख से गिनी गई है। भुगतान की अंतिम तारीख अज्ञात है।")}</small>
+  </section>;
+}
+
+function PriorityProof({calls}: {calls: Call[]}) {
+  const tr = useLabels();
+  const {lakh} = useFormats();
+  const first = calls[0];
+  const biggest = calls.reduce((a,b)=>a.total.value>b.total.value?a:b);
+  if(first===biggest || first.old.value <= biggest.old.value) return null;
+  const short = (c:Call) => c.name.split(" ")[0];
+  return <details className="priorityProof">
+    <summary><Layers/>{tr(`Why ${short(first)} before ${short(biggest)}?`,`${short(biggest)} से पहले ${short(first)} क्यों?`)}<ChevronRight/></summary>
+    <div className="proofContent">
+      <div className="barLabels"><span>{tr("Unpaid", "बकाया")}</span><span>{tr("Over 60 days","60 दिन से अधिक")}</span></div>
+      {[first, biggest].map(c=><div key={c.name}>
+        <div className="barValues"><b>{short(c)} · {lakh(c.total.value)}</b><b>{lakh(c.old.value)}</b></div>
+        <div className="barRail"><i style={{width:100*c.total.value/biggest.total.value+"%"}}><em style={{width:100*c.old.value/c.total.value+"%"}}/></i></div>
+      </div>)}
+      <small>{tr(`${short(biggest)} owes more, but ${short(first)} has more money tied up in bills older than 60 days. That sets the call order.`,`${short(biggest)} का कुल बकाया अधिक है, पर ${short(first)} के पुराने बिलों में अधिक पैसा अटका है। इसलिए पहले उसे फ़ोन करें।`)}</small>
+    </div>
+  </details>
+}
+
 function Replay({
   e,
   open,
@@ -515,6 +561,9 @@ function Replay({
     return () => clearTimeout(timer);
   }, [idx, playing]);
   const r = e.replay[idx];
+  const first = firstFailure(e);
+  const previous = e.replay[idx-1];
+  const newlyFlagged = r.proof?.filter(b => !previous?.proof?.some(p => p.ref === b.ref)) ?? [];
   return (
     <article className={"history " + (r.over60 ? "failed" : "passed")}>
       <div className="line">
@@ -556,6 +605,18 @@ function Replay({
               "सभी बकाया बिल 60 दिन तक के हैं।",
             )}
       </aside>
+      {first >= 0 && <div className="turning">
+        <button type="button" onClick={() => { play(false); I(first); }}>
+          <Clock3/>{tr("First failed check","पहली असफल जाँच")} · {date(e.replay[first].day!)} <ArrowRight/>
+        </button>
+        {previous && newlyFlagged.length > 0 && <div>
+          <small>{tr("Newly over 60 days since the previous check", "पिछली जाँच के बाद 60 दिन पार करने वाले बिल")}</small>
+          <div className="wrap">{newlyFlagged.map(b=>
+            <button key={b.ref} onClick={()=>{play(false);open(b)}}>
+              <FileText/> {b.ref.split("/").pop()} · {rs(b.open)} <ArrowUpRight/>
+            </button>)}</div>
+        </div>}
+      </div>}
       <div className="choices timeline">
         {e.replay.map((r, i) => (
           <button
@@ -900,47 +961,6 @@ function Dashboard({ toggle }: { toggle: () => void }) {
           <Send />
         </button>
       </form>
-      <div className="wrap">
-        {(hi
-          ? [
-              "पहले किसे फोन करें?",
-              ...(e ? ["सनराइज को अशोका से पहले फोन क्यों करें?"] : []),
-              "कुल बिक्री",
-              "मौजूदा कर्ज",
-              "किस्त कितनी होगी?",
-              "मालिक का योगदान कितना है?",
-              "शीर्ष तीन ग्राहक",
-              "जून में बिक्री क्यों घटी?",
-              "अक्टूबर की शर्त",
-              "बिक्री 15% गिरी तो?",
-            ]
-          : [
-              "Who to call first?",
-              ...(e ? ["Why call Sunrise before Ashoka?"] : []),
-              "Annual sales",
-              "Existing debt",
-              "Can I afford it?",
-              "Owner contribution?",
-              "Top three buyers?",
-              "Why did June sales fall?",
-              "October condition?",
-              "Sales fall 15%?",
-              "पहले किसे फोन करें?",
-              "मौजूदा कर्ज कितना है?",
-            ]
-        ).map((k) => (
-          <button
-            className="quiet"
-            key={k}
-            onClick={() => {
-              Q(k);
-              act("ask", k);
-            }}
-          >
-            {k}
-          </button>
-        ))}
-      </div>
       {busy && (
         <p role="status">
           {tr("Checking the available records…", "रिकॉर्ड जाँचे जा रहे हैं…")}
@@ -994,6 +1014,47 @@ function Dashboard({ toggle }: { toggle: () => void }) {
           </div>
         </aside>
       )}
+      <div className="wrap">
+        {(hi
+          ? [
+              "पहले किसे फोन करें?",
+              ...(e ? ["सनराइज को अशोका से पहले फोन क्यों करें?"] : []),
+              "कुल बिक्री",
+              "मौजूदा कर्ज",
+              "किस्त कितनी होगी?",
+              "मालिक का योगदान कितना है?",
+              "शीर्ष तीन ग्राहक",
+              "जून में बिक्री क्यों घटी?",
+              "अक्टूबर की शर्त",
+              "बिक्री 15% गिरी तो?",
+            ]
+          : [
+              "Who to call first?",
+              ...(e ? ["Why call Sunrise before Ashoka?"] : []),
+              "Annual sales",
+              "Existing debt",
+              "Can I afford it?",
+              "Owner contribution?",
+              "Top three buyers?",
+              "Why did June sales fall?",
+              "October condition?",
+              "Sales fall 15%?",
+              "पहले किसे फोन करें?",
+              "मौजूदा कर्ज कितना है?",
+            ]
+        ).map((k) => (
+          <button
+            className="quiet"
+            key={k}
+            onClick={() => {
+              Q(k);
+              act("ask", k);
+            }}
+          >
+            {k}
+          </button>
+        ))}
+      </div>
     </article>
   );
   const conversation = (
@@ -1266,6 +1327,7 @@ function Dashboard({ toggle }: { toggle: () => void }) {
                       {lakh(c.old.value)}.
                     </span>
                   </p>
+                  {e && <PriorityProof calls={e.calls}/>}
                   <div className="wrap">
                     <button onClick={() => go("Bills")}>
                       {" "}
@@ -1383,6 +1445,11 @@ function Dashboard({ toggle }: { toggle: () => void }) {
                         </span>
                       </div>
                     )}
+                    {finance && <div className="cashStrip">
+                      <div>{tr("Cash after EMI", "किस्त के बाद नकदी")}<b>{finance.monthly.filter(m=>m.after<0).length} {tr("months down","महीने गिरावट")}</b></div>
+                      <div className="cashTicks">{finance.monthly.map(m=><span key={m.month} data-loss={m.after<0} title={m.month+" · "+lakh(m.after)}>{m.after<0?"−":"+"}</span>)}</div>
+                      <small>{tr("Dec → Nov · historical monthly changes", "दिसंबर से नवंबर · मासिक बदलाव")}</small>
+                    </div>}
                     <button onClick={() => go("Loan")}>
                       {" "}
                       {tr("Check affordability", "किस्त का असर देखें")}{" "}
@@ -1712,6 +1779,7 @@ function Dashboard({ toggle }: { toggle: () => void }) {
               {tr("Matched receipts ·", "मिले हुए भुगतान ·")}{" "}
               {bill.ids.slice(1).join(", ") || tr("None", "कोई नहीं")}
             </p>
+            {e && <BillTrail e={e} bill={bill} open={BillOpen}/>}
           </article>
         </div>
       )}

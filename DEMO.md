@@ -6,7 +6,7 @@ Use a fresh extraction, run the README commands and privately open the full OWNE
 
 “Mr. Kulkarni wants a ₹45 lakh loan. We assume a ₹56.25 lakh machine and ₹11.25 lakh from the owner. Before he borrows, who should he call for money already owed?”
 
-Open Ask → Why call Sunrise before Ashoka? Point to the two amounts. “Ashoka owes more, but its oldest bill is 43 days old. Sunrise has ₹10.27 lakh on four bills older than 60 days.” Open invoice 0186. Close the proof.
+Expand Why Sunrise before Ashoka? on the owner home screen. Point to the two amounts. “Ashoka owes more, but its oldest bill is 43 days old. Sunrise has ₹10.27 lakh on four bills older than 60 days.” Open invoice 0186. Switch from September to October. “Same invoice, different age. The threshold comes from our proposed rule.” Close the proof.
 
 ## 0:35–1:00 · Speaker 1, owner
 
@@ -28,11 +28,11 @@ Open Share, allow collections with Sunrise visible and confirm. Enter a clearly 
 
 ## 2:05–2:35 · Speaker 2, lender
 
-Open Home → Play history. “We’re replaying the supplied records. In August and September the rule passes. In October it fails with ₹5.25 lakh on older bills. By November that amount reaches ₹10.27 lakh.” Select 31 Oct and open a flagged invoice.
+Open Home → Play history. “We’re replaying the supplied records. In August and September the rule passes. In October it fails with ₹5.25 lakh on older bills. By November that amount reaches ₹10.27 lakh.” Select First failed check, open a newly flagged invoice and keep it open.
 
 ## 2:35–3:00 · Both speakers
 
-Owner → Share → Hide Sunrise and dependent totals → Confirm sharing. Wait for lender Home to show Cannot assess. Show other customers under Bills. Ask “What is the Sunrise balance?”
+Owner → Share → Hide Sunrise and dependent totals → Confirm sharing. Watch the invoice close on refresh. Wait for lender Home to show Cannot assess. Show other customers under Bills. Ask “What is the Sunrise balance?”
 
 Owner says “I control what I share.” Lender says “I can still see other buyers, but I lose the total, the rule and the repayment assessment. I need permission to go further.”
 

@@ -36,6 +36,10 @@ try {
   await o.setViewportSize({ width: 1440, height: 960 });
   await o.waitForTimeout(1000);
   await o.screenshot({ path: "docs/Desktop.png" });
+  await o.locator(".priorityProof summary").click();
+  await o.locator(".barValues").last().getByText(/Ashoka/).waitFor();
+  await o.screenshot({ path: "docs/Compare.png" });
+  await o.locator(".priorityProof summary").click();
   await o.locator(".months button").nth(6).click();
   await wait(o, "Jun · ₹46.77L");
   await o.setViewportSize({ width: 360, height: 820 });
@@ -57,7 +61,8 @@ try {
   await checkWidth(o);
   await click(o, "0186");
   await wait(o, "Sales voucher");
-  await o.locator(".shade button").click();
+  await checkWidth(o);
+  await o.locator(".shade button").first().click();
   await click(o, "Loan");
   await o.locator(".chart button").first().click();
   await wait(o, "2025-12");
@@ -75,7 +80,7 @@ try {
   await wait(o, "पहले Sunrise");
   await click(o, "SGP/2608/0186");
   await wait(o, "Sales voucher");
-  await o.locator(".shade button").click();
+  await o.locator(".shade button").first().click();
   await checkWidth(o);
   await click(o, "Share");
   await o.locator("input").first().check();
@@ -105,13 +110,21 @@ try {
   await click(l, "Pause");
   await click(l, "31 Aug");
   await wait(l, "All open bills");
-  await click(l, "31 Oct");
+  await l.locator(".turning > button").click();
   await wait(l, "₹5.25L across");
   await l.waitForTimeout(400);
   await l.screenshot({ path: "docs/Lender.png" });
+  await l.locator(".turning .wrap button").first().click();
+  await wait(l,"Follow this invoice");
+  await l.locator(".ageTrack button").nth(1).click();
+  await wait(l,"Within 60 days");
+  await l.locator(".ageTrack button").nth(2).click();
+  await wait(l,"Over 60 days at this checkpoint");
+  await l.screenshot({path:"docs/Invoice.png"});
   await o.locator("input").nth(2).check();
   await click(o, "Confirm sharing");
   await wait(l, "Cannot assess");
+  if (await l.locator(".billTrail").count()) throw Error("Invoice trail remained open");
   if ((await l.locator("body").innerText()).includes("Sunrise"))
     throw Error("leak");
   await l.waitForTimeout(500);

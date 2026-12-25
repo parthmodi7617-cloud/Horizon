@@ -4,6 +4,14 @@ A local Next.js demo for Shree Ganesh Polymers. One application serves a respons
 
 ![Owner dashboard showing Sunrise invoices and the proposed loan](docs/Desktop.png)
 
+## The two-minute evidence check
+
+1. Expand **Why Sunrise before Ashoka?** on the owner dashboard. Both bars share the same scale. The striped portion shows the amount on bills older than 60 days.
+2. Open invoice **0186**. Switch between September and October to see the same bill cross the age threshold. A blank checkpoint means the bill was absent from the open list.
+3. On the lender side, after consent and acceptance, select **First failed check**. Click a newly flagged bill. Leave the invoice open while the owner hides Sunrise and confirms. The next refresh closes the evidence and removes the dependent assessment. Previously seen data cannot be recalled.
+
+[Compare the buyers](docs/Compare.png) · [Follow one invoice](docs/Invoice.png)
+
 ## What to try
 
 - **Owner** • Open one of the coral invoice tickets. Check its date and matched receipts. Select June on the sales line to see the dip.
@@ -59,7 +67,7 @@ Run npm test, npm run check and npm run audit. See DATA_AUDIT.md for financial w
 
 ## Limits
 
-Single local sample case, one current request and reply, English and Hindi interface with source names preserved. Ask supports English and Hindi questions with server-calculated answers. Invoice citations open on the collection answer. Other answers include representative references. No automatic messaging, document upload, production identity, or remote hosting. The counteroffer records a response without running a second rule. The lender can propose the 60-day condition again. Preview illustrates the scope of a share. Authorising collections lets the lender inspect the underlying invoices, even before accepting the condition.
+Single local sample case, one current request and reply, English and Hindi interface with source names preserved. Ask supports English and Hindi questions with server-calculated answers. A local vocabulary check recognises common Marathi questions and offers English or Hindi. It does not cover all phrasing. Invoice citations open on the collection answer. Other answers include representative references. No automatic messaging, document upload, production identity, or remote hosting. The counteroffer records a response without running a second rule. The lender can propose the 60-day condition again. Preview illustrates the scope of a share. Authorising collections lets the lender inspect the underlying invoices, even before accepting the condition.
 
 Use only the fictional export. The owner key separates local views. Anyone with access to the files, terminal or private link can access owner records. Anyone with server access can act as the demo lender. Keep the server on loopback. Avoid real financial data and never publish generated keys or databases. Delete data/owner.key with the server stopped to rotate the key. Re-running setup preserves the workflow. To reset, remove data/books.sqlite with the server stopped and run setup again.
 

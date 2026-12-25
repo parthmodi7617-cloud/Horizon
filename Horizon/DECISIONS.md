@@ -1,4 +1,4 @@
-# Decisions for the team
+# Implementation decisions
 
 ## Phase 1 implementation choices
 
@@ -8,16 +8,19 @@
 - The Sunrise scenario removes receipts across the whole historical year while keeping supplies unchanged. A write-off of already unpaid balances would double-count missing cash. The 15% sales case uses a same-month collection proxy and no cost relief. These are proposed sensitivities for review.
 - The four dates are historical checkpoints. No live monitoring is implied.
 
-## Open questions
+## Consent and evidence
 
-1. Which scenario should be highlighted when the historical ledger already enters deficit? What would make the team decline the loan after verification?
-2. Can a teammate review the proposed Hindi copy, or should the second language be Marathi?
-3. Confirm whether to retain the fixed-cost stress or add a documented variable-cost assumption within the same scenario.
+Sunrise can now be withheld independently of the other open customers. Withholding removes complete totals, repayment scenarios and replay. The assistant routes full-view questions through optional Groq structured output. The server renders the final answer from authorised tools. This trades conversational flexibility for traceable amounts. Customer-level permissions beyond Sunrise and production identities remain open.
 
-## Working demo
+- The English and Hindi interface keeps trading names and voucher references intact. Common Marathi prompts receive an English language notice. A fluent speaker should review Hindi wording before public use.
+- The two-buyer comparison uses one scale and highlights amounts on bills older than 60 days. The same balance shown alone could send the owner to the wrong buyer.
+- The invoice history uses only open bills at the four shared checkpoints. Missing observations are not evidence of payment. The first failed check is computed from those checkpoints, so it need not be the first calendar day the threshold was crossed.
+- The monthly signs on Home use the original illustrative terms. Loan controls model separate scenarios without rewriting the application.
+- Hiding a customer removes the history and closes open evidence on refresh. This cannot undo an earlier disclosure.
 
-The desktop lender and mobile owner share one SQLite workflow. Group customer information together so withholding collections also removes dependent aggregates, cash stress and proof. This sacrifices per-buyer disclosure granularity. Separate tab credentials replace a role switch that would grant anyone owner access. Ask uses a deterministic question router to keep answers reproducible. All credit outcomes remain indicative.
+## Organiser clarification · 24 December 2026
 
-## Team decisions still open
+The loan amount is fixed at ₹45 lakh. A proposed 20% contribution on purchase price gives the bank an initial margin and requires less upfront money than a 25% share. The assumed owner funds come from outside business operating cash. If funded from the business instead, deduct ₹11.25 lakh once at purchase and reassess liquidity. Verify the actual quote and payment source. Neither the percentage nor price is a challenge requirement.
 
-Review the rule wording, design language, stress assumptions and lending recommendation together. Record genuine changes and contributions here.
+Treat the original capital ledger for Rajesh Mehta as Mr. Kulkarni’s. Do not create a second capital account or count the same balance twice.
+

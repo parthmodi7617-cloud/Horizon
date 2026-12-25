@@ -1,6 +1,6 @@
 # Horizon | Shree Ganesh Polymers
 
-**Working draft for both teammates to review.** The credit position and product rationale below are proposals. Confirm or change them in your own words before submission.
+**Case analysis · historical simulation.** The credit position below is a proposal based on the supplied export. The price and owner contribution are assumptions pending verification.
 
 ## 1 · Credit note | 29 November 2026
 
@@ -61,7 +61,7 @@ flowchart TD
 
 ---
 
-## 3 · Product choices for discussion
+## 3 · Product choices
 
 The owner needs to decide who to call before applying for a loan. An invoice block gives a specific bill to discuss. Ranking by total alone would send him to Ashoka. The lender needs to understand what the file supports and what still needs permission. Replaying the same rule at four dates makes the October deterioration visible.
 

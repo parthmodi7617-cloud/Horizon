@@ -12,9 +12,17 @@ const inr = (n: number) =>
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
+import {displayLedger, sourceCapital, funding} from "./funding.ts";
+const ledger = db.prepare("SELECT name FROM ledgers WHERE name=?").get(sourceCapital);
 const summary = [
   "# Horizon · Financial audit",
   "Owner-only working paper • " + x.asOf + " • Shree Ganesh Polymers",
+  "## Purchase assumptions and owner identity",
+  "",
+  "Assumed price " + inr(funding.price) + " = requested loan " + inr(funding.loan) + " + proposed fresh owner contribution " + inr(funding.contribution) + " (20%). Verify both the quotation and the contribution.",
+  "",
+  ledger ? "Source ledger “" + ledger.name + "” maps to “" + displayLedger(String(ledger.name)) + "” per the organiser. The original ledger is preserved. Its balance is not proof of available cash." : "Owner ledger mapping unavailable.",
+  "",
   "## Reconciliation",
   "|Measure|Result|\n|---|---:|\n" +
     Object.entries({
@@ -79,7 +87,7 @@ const summary = [
         ].join("|"),
       )
       .join("\n"),
-  "The full-year replay removes actual Sunrise receipts once. The sales stress assumes 15% lower sales cause 15% lower receipts in the same months. Both keep supplier payments, costs, GST and existing debt service unchanged. Equipment purchase offsets disbursement. No new machine earnings assumed.",
+  "The full-year replay removes actual Sunrise receipts once. The sales stress assumes 15% lower sales cause 15% lower receipts in the same months. Both keep supplier payments, costs, GST and existing debt service unchanged. Fresh owner funds and loan proceeds together offset the purchase at inception. No new machine earnings assumed.",
   "## Exceptions",
   x.exceptions.length +
     " vouchers differ by one paisa. The signed net difference is " +

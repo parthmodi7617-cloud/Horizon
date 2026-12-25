@@ -1,8 +1,10 @@
+import { funding } from "./funding.ts";
 import type { DatabaseSync } from "node:sqlite";
 import { analyse, bills, condition, emi, sunrise } from "./finance.ts";
 export const dates = ["2026-08-31", "2026-09-30", "2026-10-31", "2026-11-29"];
 export const initial = {
   summary: false,
+  limited: false,
   collections: false,
   request: "",
   reply: "",
@@ -16,7 +18,7 @@ export function state(db: DatabaseSync): State {
     "CREATE TABLE IF NOT EXISTS workflow(id INTEGER PRIMARY KEY, body TEXT)",
   );
   const row = db.prepare("select body from workflow where id=1").get();
-  return row ? JSON.parse(String(row.body)) : { ...initial };
+  return { ...initial, ...(row ? JSON.parse(String(row.body)) : {}) };
 }
 export function change(
   db: DatabaseSync,
@@ -34,13 +36,15 @@ export function change(
     typeof input.summary === "boolean" &&
     typeof input.collections === "boolean"
   ) {
+    const hadAccess = s.collections && !s.limited;
     s.summary = input.summary;
     s.collections = input.collections;
-    if (!s.collections) {
+    s.limited = input.collections && input.limited === true;
+    if (!s.collections || s.limited) {
       s.proposed = false;
       s.answer = "";
       s.reply = "";
-      s.request = "";
+      if (hadAccess) s.request = "";
     }
   } else if (input.action === "request" && !owner && note) {
     s.request = note;
@@ -50,10 +54,17 @@ export function change(
     owner &&
     s.request &&
     s.collections &&
+    !s.limited &&
     note
   )
     s.reply = note;
-  else if (input.action === "propose" && !owner && s.collections && s.reply) {
+  else if (
+    input.action === "propose" &&
+    !owner &&
+    s.collections &&
+    !s.limited &&
+    s.reply
+  ) {
     s.proposed = true;
     s.answer = "";
   } else if (
@@ -72,42 +83,58 @@ export function change(
 export function view(
   db: DatabaseSync,
   owner: boolean,
-  preview?: { summary: boolean; collections: boolean },
+  preview?: { summary: boolean; collections: boolean; limited?: boolean },
 ) {
   const s = state(db),
-    allow = preview ?? s;
-  const full = owner || allow.collections,
+    allow = preview ? { ...initial, ...preview } : s;
+  const full = owner || (allow.collections && !allow.limited),
     summary = owner || allow.summary;
   const x = analyse(db);
   const monthly = x.monthly.map((m) => ({
     month: m.month,
     net: m.net.value,
+    after: m.after,
+    lowerSales: m.lowerSales,
+    zeroSunrise: m.zeroSunrise,
     lost: m.lost.value,
     receipts: m.inflow.value,
   }));
   const numbers = summary
     ? {
         revenue: x.revenue.value,
+        units: db
+          .prepare(
+            "SELECT substr(day,1,7) m,sum(qty) qty FROM stock_lines JOIN vouchers USING(id) WHERE kind='Sales' GROUP BY m ORDER BY m",
+          )
+          .all()
+          .map((row) => Number(row.qty)),
         top: x.top3.value,
+        topNames: full ? x.buyers.slice(0, 3).map((b) => b.name) : [],
         debt: x.debt.value,
         months: x.monthly.map((m) => m.sales.value),
-        salesRef: x.revenue.ids[0],
-        loanRef: x.debt.ids[0],
+        salesRefs: full ? x.monthly.map((m) => m.sales.ids[0]) : [],
+        loanRefs: x.debt.ids,
       }
     : null;
   const evidence = full
     ? {
         calls: x.calls,
         ar: x.receivables.value,
-        replay: dates.map((day) => ({
-          ...condition(db, day, true),
-          open: bills(db, day).filter((b) => b.open && b.party === sunrise),
-        })),
+        replay:
+          !owner && (preview || s.answer !== "Accepted")
+            ? []
+            : dates.map((day) => ({
+                ...condition(db, day, true),
+                open: bills(db, day).filter(
+                  (b) => b.open && b.party === sunrise,
+                ),
+              })),
       }
     : null;
   const finance =
     summary && full
       ? {
+          funding,
           monthly,
           low: x.lowest.balance,
           day: x.lowest.day,
@@ -120,6 +147,10 @@ export function view(
       : null;
   return {
     owner,
+    visible:
+      !full && allow.collections
+        ? x.calls.filter((c) => c.name !== sunrise)
+        : [],
     asOf: x.asOf,
     emi: emi(),
     numbers,
@@ -129,66 +160,4 @@ export function view(
   };
 }
 export type View = ReturnType<typeof view>;
-const lakh = (n: number) => "₹" + (n / 1e7).toFixed(2) + " lakh";
-export function ask(v: View, q: string) {
-  const { numbers: n, evidence: e, finance: f } = v;
-  const unavailable =
-    "This question needs records outside the shared view. Request access from the owner.";
-  const answer = (text: string, refs: string[] = []) => ({ text, refs });
-  if (!e && !/^(annual sales|existing debt|revenue trend)\??$/i.test(q.trim()))
-    return answer(unavailable);
-  if (/sunrise|first|call|collection|owe|customer balance/i.test(q) && e) {
-    const c = e.calls[0];
-    return answer(
-      c.name +
-        " has " +
-        lakh(c.total.value) +
-        " unpaid. " +
-        lakh(c.old.value) +
-        " is over 60 days old. Last receipt " +
-        c.last +
-        ". Rank by older unpaid value first.",
-      c.open.map((b) => b.ref),
-    );
-  }
-  if (/sales|revenue|june|july|dip/i.test(q) && n)
-    return answer(
-      "Net sales total " +
-        lakh(n.revenue) +
-        ". June " +
-        lakh(n.months[6]) +
-        ", July " +
-        lakh(n.months[7]) +
-        ". The books cannot establish a cause. Check order and production logs.",
-      [n.salesRef],
-    );
-  if (/debt|owe|loan outstanding/i.test(q) && n)
-    return answer("Remaining term principal " + lakh(n.debt) + ".", [
-      n.loanRef,
-    ]);
-  if (/afford|emi|risk|loan|offer/i.test(q) && f)
-    return answer(
-      "At 12% over 60 months the EMI is about " +
-        lakh(v.emi) +
-        ". The bank ledger fell below zero on " +
-        f.day +
-        ". Request bank statements and an overdraft explanation before an offer.",
-      [f.ref!],
-    );
-  if (/top|concentrat/i.test(q) && n)
-    return answer(
-      "The three largest customers account for " +
-        n.top.toFixed(2) +
-        "% of net sales. Payment terms are missing, so invoice age alone cannot confirm lateness.",
-      [n.salesRef],
-    );
-  if (/share/i.test(q) && v.owner)
-    return answer(
-      "Share the summary for sales and debt. Collection evidence also exposes buyer names and bills. With both selected the lender can review cash stress.",
-    );
-  return answer(
-    v.owner
-      ? "I cannot establish that from these records. Try a question below."
-      : unavailable,
-  );
-}
+export { ask } from "./assistant.ts";
